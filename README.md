@@ -20,17 +20,28 @@ An accessible, themeable design system built as Web Components with [Stencil](ht
 
 ## Planned packages
 
-| Package | What it is |
-|---|---|
-| `tokens` | Design tokens and themes as CSS custom properties |
-| `core` | The Web Components, usable in any page or framework |
-| `angular` | Angular wrapper over `core`, with forms support |
+| Package   | What it is                                          |
+| --------- | --------------------------------------------------- |
+| `tokens`  | Design tokens and themes as CSS custom properties   |
+| `core`    | The Web Components, usable in any page or framework |
+| `angular` | Angular wrapper over `core`, with forms support     |
 
 Package names and the npm scope are not final yet.
 
 ## Requirements
 
 Node.js 24 or later (see `.nvmrc`).
+
+## Development
+
+```sh
+npm ci                # install dependencies
+npm run lint          # ESLint
+npm run format        # format with Prettier (format:check only checks)
+npm run typecheck     # TypeScript
+```
+
+CI runs `format:check`, `lint` and `typecheck` on every pull request and on `main`.
 
 ## Contributing
 

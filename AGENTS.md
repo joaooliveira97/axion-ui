@@ -3,6 +3,7 @@
 This document gives the context and rules for contributing to Axion UI, for people and for AI agents.
 
 ## Project Overview
+
 Axion UI is a themeable, accessible design system built as **Web Components with Stencil**.
 
 Planned layout (npm workspaces, `packages/*`):
@@ -16,6 +17,7 @@ Package names and the npm scope are not decided yet: do not hardcode a scope unt
 **Roadmap**: base tooling (TypeScript, lint, formatting, CI), then tokens, then core (Stencil + Storybook, pilot with button and input), then the Angular wrapper, then npm release. Do not add components before the pilot is approved.
 
 ## Technical Constraints
+
 - **Components**: Stencil, Shadow DOM, tag prefix `axion-` (kebab-case, e.g. `axion-button`).
 - **Styling**: every visual value reads a token (never a literal colour, radius, shadow, font or timing). Component tokens are read with a semantic fallback, `var(--axion-button-bg, var(--axion-action-primary))`, and are never declared on `:root`.
 - **Tokens** come in 3 tiers: primitive (`--axion-color-primary-500`, raw values, never used directly by components), semantic (`--axion-action-primary`, named by intent, the public API themes redefine) and component (`--axion-button-bg`, only read with a fallback). Naming: `--axion-{category}-{property}-{variant}-{state}`.
@@ -24,6 +26,7 @@ Package names and the npm scope are not decided yet: do not hardcode a scope unt
 - **No `any`** in TypeScript: use `unknown` or a type parameter.
 
 ## Accessibility (mandatory, WCAG 2.2 AA)
+
 Accessibility is a requirement of the whole design system, not an extra: every component, token, theme and story must meet **WCAG 2.2 level AA** in light and dark mode. A component that fails these rules is not finished. Follow the matching [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/) pattern for any composite widget (tabs, dialog, menu, listbox, combobox, ...).
 
 1. **Native first**: use `<button>`, `<a href>`, `<input>`, `<select>`, `<label for>` before ARIA. Only add a `role` when you also implement the keyboard behaviour and states it promises. Never nest interactive elements.
@@ -41,6 +44,7 @@ Accessibility is a requirement of the whole design system, not an extra: every c
 13. **Testing**: Storybook's a11y addon must report no violations for every story, in light and dark; tests cover the accessible name, ARIA states and keyboard interaction. Document keyboard support and accessibility notes in each component's stories.
 
 ## Agent Behavior
+
 1. **Design tokens first**: never hardcode visual values; add missing tokens to the tokens package first.
 2. **Small, composable components** over monolithic ones.
 3. **Ask when in doubt** about the implementation instead of assuming.

@@ -1,0 +1,16 @@
+{
+  "name": "axion-ui",
+  "private": true,
+  "description": "Axion UI: an accessible, themeable design system built as Web Components.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joaooliveira97/axion-ui.git"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  }
+}

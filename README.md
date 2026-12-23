@@ -36,6 +36,10 @@ Node.js 24 or later (see `.nvmrc`).
 
 The project is not taking outside contributions yet. Issues with bugs or ideas are welcome. Rules for working on the code are in [AGENTS.md](AGENTS.md).
 
+## AI usage
+
+Axion UI is built with the help of AI tools (Claude Code). All changes are reviewed and approved by the maintainer.
+
 ## License
 
 The code is released under the [MIT License](LICENSE).

@@ -10,7 +10,7 @@
 An accessible, themeable design system built as Web Components with [Stencil](https://stenciljs.com/), so the same components work in plain HTML, Angular, React, Vue or any other framework.
 
 > [!WARNING]
-> Axion UI is in early development. There are no published packages yet, and anything may change before the first release.
+> Axion UI is in early development. No packages have been published yet, and components and APIs may still change before the first release.
 
 ## Goals
 

@@ -3,7 +3,7 @@
 This document gives the context and rules for contributing to Axion UI, for people and for AI agents.
 
 ## Project Overview
-Axion UI is a themeable, accessible design system built as **Web Components with Stencil**. It replaces the earlier Angular-only library, which is being migrated in stages.
+Axion UI is a themeable, accessible design system built as **Web Components with Stencil**.
 
 Planned layout (npm workspaces, `packages/*`):
 
@@ -13,7 +13,7 @@ Planned layout (npm workspaces, `packages/*`):
 
 Package names and the npm scope are not decided yet: do not hardcode a scope until the maintainer chooses one.
 
-**Migration order**: base tooling (TypeScript, lint, formatting, CI), then tokens, then core (Stencil + Storybook, pilot with button and input), then the Angular wrapper, then npm release. Do not add components before the pilot is approved.
+**Roadmap**: base tooling (TypeScript, lint, formatting, CI), then tokens, then core (Stencil + Storybook, pilot with button and input), then the Angular wrapper, then npm release. Do not add components before the pilot is approved.
 
 ## Technical Constraints
 - **Components**: Stencil, Shadow DOM, tag prefix `axion-` (kebab-case, e.g. `axion-button`).

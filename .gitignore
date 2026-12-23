@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+www/
+loader/
+coverage/
+storybook-static/
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+*storybook.log
+
+# Environment and secrets (use GitHub secrets instead)
+.env
+.env.*
+!.env.example
+
+# Tests
+playwright-report/
+test-results/
+
+# Editors and OS
+.idea/
+.vscode/
+*.code-workspace
+.DS_Store

@@ -1,6 +1,14 @@
 # Axion UI tokens
 
-Design tokens and themes for Axion UI, as plain CSS custom properties. They work in any page, with or without a framework, and reach inside the components' Shadow DOM.
+Design tokens and themes for Axion UI, written in SCSS and compiled to plain CSS custom properties. They work in any page, with or without a framework, and reach inside the components' Shadow DOM.
+
+## Build
+
+```sh
+npm run build -w tokens # compiles src/*.scss to dist/*.css
+```
+
+Apps load the CSS from `dist/`, so they do not need Sass.
 
 ## Use
 
@@ -49,7 +57,7 @@ Redefine semantic tokens in your own CSS. The tokens sit in the `axion` cascade 
 }
 ```
 
-Use `light-dark(light, dark)` for colours that should change with the mode. A token that is derived from another one (`--axion-focus-ring` uses `--axion-surface-card`) is computed where it is declared, so when you override tokens on an element other than `:root`, declare the derived ones there too, as `themes/wings.css` does.
+Use `light-dark(light, dark)` for colours that should change with the mode. A token that is derived from another one (`--axion-focus-ring` uses `--axion-surface-card`) is computed where it is declared, so when you override tokens on an element other than `:root`, declare the derived ones there too, as `src/themes/wings.scss` does.
 
 The three tiers:
 

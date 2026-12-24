@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { URL } from 'node:url';
 
-const dir = new URL('.', import.meta.url);
+const dir = new URL('dist/', import.meta.url); // the built CSS, what apps load
 const read = (file) =>
   readFileSync(new URL(file, dir), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 

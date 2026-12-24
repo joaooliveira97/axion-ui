@@ -164,24 +164,20 @@
     --axion-shadow-lg:
       0 10px 15px -3px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.7)),
       0 4px 6px -4px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.7));
-  }
 
-  [data-axion-mode='light'] {
-    color-scheme: light;
-  }
-
-  [data-axion-mode='dark'] {
-    color-scheme: dark;
-  }
-
-  /* Every transition and animation reads these, so they finish at once. 0.01ms instead of 0 so
-     transitionend and animationend still fire. */
-  @media (prefers-reduced-motion: reduce) {
-    :root {
+    /* Every transition and animation reads these, so they finish at once. 0.01ms instead of 0 so
+       transitionend and animationend still fire. */
+    @media (prefers-reduced-motion: reduce) {
       --axion-duration-fast: 0.01ms;
       --axion-duration-base: 0.01ms;
       --axion-transition-fast: 0.01ms linear;
       --axion-transition-base: 0.01ms linear;
+    }
+  }
+
+  @each $mode in light, dark {
+    [data-axion-mode='#{$mode}'] {
+      color-scheme: $mode;
     }
   }
 }

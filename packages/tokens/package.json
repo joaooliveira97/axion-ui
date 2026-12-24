@@ -3,9 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Axion UI design tokens and themes as CSS custom properties.",
+  "description": "Axion UI design tokens and themes: SCSS sources compiled to CSS custom properties.",
   "license": "MIT",
   "scripts": {
+    "build": "sass src:dist --no-source-map",
+    "pretest": "npm run build",
     "test": "node --test"
+  },
+  "devDependencies": {
+    "sass": "^2.3.0"
   }
 }

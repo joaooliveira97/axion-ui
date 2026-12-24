@@ -8,6 +8,7 @@ loader/
 coverage/
 storybook-static/
 *.tsbuildinfo
+.stencil/
 
 # Logs
 npm-debug.log*

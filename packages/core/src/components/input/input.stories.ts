@@ -50,7 +50,7 @@ export default {
 
 **Keyboard**: Tab moves focus to the field, Enter submits the surrounding form. A disabled field cannot be focused.
 
-**Accessibility**: \`label\` is required, it is the visible label and the accessible name. The hint or the error is the field's description (\`aria-describedby\`), and an error sets \`aria-invalid\`. The field takes part in forms: its value is sent under \`name\`, \`required\` and the type's rules (an email address, a URL) block submission, a form reset restores the first value and a \`<fieldset disabled>\` disables it.`,
+**Accessibility**: \`label\` is required, it is the visible label and the accessible name. The hint or the error is the field's description (\`aria-describedby\`), and an error sets \`aria-invalid\` and blocks submission until the user changes the value. The field takes part in forms: its value is sent under \`name\`, \`required\` and the type's rules (an email address, a URL) block submission, a form reset restores the first value and a \`<fieldset disabled>\` disables it.`,
       },
     },
   },

@@ -56,7 +56,7 @@ test('it takes part in the form: value, validity, Enter, reset', async () => {
   expect(new FormData(form).get('email')).toBe('ana@example.com');
 
   await userEvent.keyboard('{Enter}');
-  expect(onSubmit).toHaveBeenCalledOnce();
+  await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
 
   form.reset();
   await expect.element(field).toHaveValue('first@example.com');
@@ -85,4 +85,49 @@ test('warns when the label is missing', async () => {
     expect.anything(),
   );
   warn.mockRestore();
+});
+
+test('Enter does not submit while an IME is composing or when the page cancels it', async () => {
+  await render('<form><axion-input label="Name"></axion-input></form>');
+  const host = document.querySelector('axion-input')!;
+  const onSubmit = vi.fn((event: Event) => event.preventDefault());
+  document.querySelector('form')!.addEventListener('submit', onSubmit);
+  const field = host.shadowRoot!.querySelector('input')!;
+  const enter = (init: KeyboardEventInit) =>
+    field.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+        ...init,
+      }),
+    );
+
+  enter({ isComposing: true });
+  host.addEventListener('keydown', (event) => event.preventDefault(), {
+    once: true,
+  });
+  enter({});
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(onSubmit).not.toHaveBeenCalled();
+
+  enter({});
+  await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
+});
+
+test('an error blocks submission until the user changes the value', async () => {
+  await render(`<form>
+    <axion-input label="Email" name="email" value="taken@example.com" error="This email is taken."></axion-input>
+  </form>`);
+  const form = document.querySelector('form')!;
+  const field = page.getByRole('textbox', { name: 'Email' });
+  expect(form.checkValidity()).toBe(false);
+
+  await field.fill('free@example.com');
+  expect(form.checkValidity()).toBe(true);
+
+  // a new error, for the new value, blocks it again
+  document.querySelector('axion-input')!.error = 'Still taken.';
+  await expect.poll(() => form.checkValidity()).toBe(false);
 });

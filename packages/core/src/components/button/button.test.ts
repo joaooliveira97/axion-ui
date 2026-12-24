@@ -48,9 +48,21 @@ test('submit and reset act on the form', async () => {
   form.querySelector('input')!.value = 'changed';
 
   await page.getByRole('button', { name: 'Send' }).click();
-  expect(onSubmit).toHaveBeenCalledOnce();
+  await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
   await page.getByRole('button', { name: 'Reset' }).click();
-  expect(form.querySelector('input')!.value).toBe('first');
+  await expect.poll(() => form.querySelector('input')!.value).toBe('first');
+});
+
+test('a cancelled click does not submit', async () => {
+  await render('<form><axion-button type="submit">Send</axion-button></form>');
+  const onSubmit = vi.fn((event: Event) => event.preventDefault());
+  document.querySelector('form')!.addEventListener('submit', onSubmit);
+  document
+    .querySelector('axion-button')!
+    .addEventListener('click', (event) => event.preventDefault());
+  await page.getByRole('button', { name: 'Send' }).click();
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(onSubmit).not.toHaveBeenCalled();
 });
 
 test('a disabled fieldset disables it', async () => {

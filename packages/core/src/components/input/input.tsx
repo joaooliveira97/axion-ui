@@ -6,6 +6,7 @@ import {
   Host,
   Prop,
   State,
+  Watch,
 } from '@stencil/core';
 
 /**
@@ -27,7 +28,10 @@ export class Input {
   @Prop() label!: string;
   /** Help text under the field. Hidden while there is an error. */
   @Prop() hint?: string;
-  /** Error message. Marks the field invalid. */
+  /**
+   * Error message. Marks the field invalid and blocks form submission until the user changes the
+   * value. Clear it when the value is fixed.
+   */
   @Prop() error?: string;
   @Prop({ mutable: true }) value = '';
   @Prop() name?: string;
@@ -43,9 +47,11 @@ export class Input {
 
   private field?: HTMLInputElement;
   private defaultValue = '';
+  /** The value the error was given for: once the user edits it, the form can be sent again. */
+  private errorValue = '';
 
   componentWillLoad() {
-    this.defaultValue = this.value;
+    this.defaultValue = this.errorValue = this.value;
     if (!this.label) {
       console.warn(
         'axion-input: set a label, it is the accessible name.',
@@ -54,12 +60,13 @@ export class Input {
     }
   }
 
-  componentDidLoad() {
-    this.sync();
+  componentDidRender() {
+    this.sync(); // after a value, required, type or error change has reached the inner field
   }
 
-  componentDidUpdate() {
-    this.sync(); // after a value, required or type change has reached the inner field
+  @Watch('error')
+  errorChanged() {
+    this.errorValue = this.value;
   }
 
   formResetCallback() {
@@ -70,15 +77,19 @@ export class Input {
     this.fieldsetDisabled = disabled;
   }
 
-  /** The form sees the inner field's value and validity. */
+  /** The form sees the inner field's value and validity, and `error` as a custom error. */
   private sync() {
     if (!this.field) return;
     this.internals.setFormValue(this.value);
-    this.internals.setValidity(
-      this.field.validity,
-      this.field.validationMessage,
-      this.field,
-    );
+    if (this.error && this.value === this.errorValue) {
+      this.internals.setValidity({ customError: true }, this.error, this.field);
+    } else {
+      this.internals.setValidity(
+        this.field.validity,
+        this.field.validationMessage,
+        this.field,
+      );
+    }
   }
 
   private onInput = (event: Event) => {
@@ -91,9 +102,13 @@ export class Input {
     this.el.dispatchEvent(new Event('change', { bubbles: true }));
   };
 
-  // Enter submits the form, like in a native field (the inner field is outside the form).
+  // Enter submits the form, like in a native field (the inner field is outside the form). Not
+  // while an IME is composing, and only once the event is over, so the page can cancel it.
   private onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Enter') this.internals.form?.requestSubmit();
+    if (event.key !== 'Enter' || event.isComposing) return;
+    setTimeout(() => {
+      if (!event.defaultPrevented) this.internals.form?.requestSubmit();
+    });
   };
 
   render() {

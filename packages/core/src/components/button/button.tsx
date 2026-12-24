@@ -42,11 +42,15 @@ export class Button {
     this.fieldsetDisabled = disabled;
   }
 
-  // The inner <button> is in the shadow root, outside the form, so the host submits or resets it.
-  private onClick = () => {
-    const form = this.internals.form;
-    if (this.type === 'submit') form?.requestSubmit();
-    if (this.type === 'reset') form?.reset();
+  // The inner <button> is in the shadow root, outside the form, so the host submits or resets it,
+  // once the click is over and only if the page did not cancel it, like a native button.
+  private onClick = (event: MouseEvent) => {
+    setTimeout(() => {
+      const form = this.internals.form;
+      if (event.defaultPrevented) return;
+      if (this.type === 'submit') form?.requestSubmit();
+      if (this.type === 'reset') form?.reset();
+    });
   };
 
   render() {

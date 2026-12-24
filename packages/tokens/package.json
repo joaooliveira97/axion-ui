@@ -1,0 +1,11 @@
+{
+  "name": "tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Axion UI design tokens and themes as CSS custom properties.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

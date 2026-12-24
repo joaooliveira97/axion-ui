@@ -1,0 +1,187 @@
+/*
+ * Axion UI tokens: the base theme, in light and dark mode.
+ *
+ * Tier 1, primitives: raw values, named by what they are. Components never read them.
+ * Tier 2, semantic: named by what they are for. The public API that themes redefine.
+ * Tier 3, component tokens (--axion-button-bg, ...) are never declared here: components read
+ * them with a semantic fallback.
+ *
+ * Mode follows the OS setting. data-axion-mode="light" or "dark" on any element forces it for
+ * that element and its children. Colours that change with the mode use light-dark(), which
+ * resolves where the token is used, so a theme declares each colour once, with both values.
+ *
+ * Contrast comments give the lowest ratio over surface-app, surface-card and surface-muted, as
+ * light / dark. `npm test` checks them.
+ */
+@layer axion {
+  :root {
+    color-scheme: light dark;
+
+    /* Tier 1: primitives */
+    --axion-hue-primary: 217; /* blue: change it to recolour the primary scale */
+    --axion-color-primary-50: hsl(var(--axion-hue-primary) 91% 96%);
+    --axion-color-primary-100: hsl(var(--axion-hue-primary) 91% 91%);
+    --axion-color-primary-200: hsl(var(--axion-hue-primary) 91% 83%);
+    --axion-color-primary-300: hsl(var(--axion-hue-primary) 91% 71%);
+    --axion-color-primary-400: hsl(var(--axion-hue-primary) 91% 59%);
+    --axion-color-primary-500: hsl(var(--axion-hue-primary) 91% 50%);
+    --axion-color-primary-600: hsl(var(--axion-hue-primary) 91% 44%);
+    --axion-color-primary-700: hsl(var(--axion-hue-primary) 91% 37%);
+    --axion-color-primary-800: hsl(var(--axion-hue-primary) 91% 31%);
+    --axion-color-primary-900: hsl(var(--axion-hue-primary) 91% 25%);
+    --axion-color-primary-950: hsl(var(--axion-hue-primary) 91% 15%);
+
+    --axion-spacing-unit: 0.25rem; /* change it to make everything denser or airier */
+
+    --axion-radius-xs: 4px;
+    --axion-radius-sm: 8px;
+    --axion-radius-md: 12px;
+    --axion-radius-lg: 16px;
+    --axion-radius-full: 9999px;
+
+    --axion-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --axion-font-family-mono:
+      ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    --axion-font-size-xs: 0.75rem;
+    --axion-font-size-sm: 0.875rem;
+    --axion-font-size-base: 1rem;
+    --axion-font-size-lg: 1.125rem;
+    --axion-font-size-xl: 1.25rem;
+    --axion-font-weight-normal: 400;
+    --axion-font-weight-medium: 500;
+    --axion-font-weight-bold: 700;
+
+    --axion-border-width: 1px;
+
+    /* ease-out for things that enter or react to the user, ease-in-out for things that move */
+    --axion-duration-fast: 150ms;
+    --axion-duration-base: 250ms;
+    --axion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --axion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+    /* Tier 2: semantic, the same in both modes */
+    --axion-spacing-4xs: calc(var(--axion-spacing-unit) * 0.5);
+    --axion-spacing-3xs: var(--axion-spacing-unit);
+    --axion-spacing-2xs: calc(var(--axion-spacing-unit) * 1.5);
+    --axion-spacing-xs: calc(var(--axion-spacing-unit) * 2);
+    --axion-spacing-sm: calc(var(--axion-spacing-unit) * 3);
+    --axion-spacing-md: calc(var(--axion-spacing-unit) * 4);
+    --axion-spacing-lg: calc(var(--axion-spacing-unit) * 6);
+    --axion-spacing-xl: calc(var(--axion-spacing-unit) * 8);
+    --axion-spacing-2xl: calc(var(--axion-spacing-unit) * 12);
+
+    --axion-transition-fast: var(--axion-duration-fast) var(--axion-ease-out);
+    --axion-transition-base: var(--axion-duration-base) var(--axion-ease-out);
+
+    /* stacking order for overlays: a toast stays above an open modal */
+    --axion-z-dropdown: 1000;
+    --axion-z-modal: 1050;
+    --axion-z-toast: 1100;
+
+    /* Tier 2: semantic, light / dark */
+    --axion-surface-app: light-dark(#f8fafc, #020617);
+    --axion-surface-card: light-dark(#ffffff, #0f172a);
+    --axion-surface-muted: light-dark(#f1f5f9, #1e293b);
+
+    --axion-text-main: light-dark(#0f172a, #f8fafc); /* 16.3 / 14.0 */
+    --axion-text-muted: light-dark(#5b6b80, #94a3b8); /* 5.0 / 5.7 */
+    /* primary as text or icon (active tab, ghost button) */
+    --axion-text-primary: light-dark(
+      var(--axion-color-primary-600),
+      var(--axion-color-primary-300)
+    ); /* 5.6 / 5.9 */
+    --axion-text-on-primary: #ffffff; /* >= 5.0 on action-primary, its hover and active */
+
+    --axion-border-subtle: light-dark(
+      #e2e8f0,
+      #1e293b
+    ); /* decorative dividers only */
+    --axion-border-main: light-dark(
+      #7d8ba0,
+      #64748b
+    ); /* control boundaries: 3.2 / 3.1 */
+    --axion-border-strong: light-dark(#64748b, #94a3b8); /* 4.3 / 5.7 */
+    --axion-border-primary: light-dark(
+      var(--axion-color-primary-500),
+      var(--axion-color-primary-400)
+    ); /* 4.6 / 3.9 */
+
+    --axion-action-primary: var(--axion-color-primary-500);
+    --axion-action-primary-hover: var(--axion-color-primary-600);
+    --axion-action-primary-active: var(--axion-color-primary-700);
+    --axion-action-neutral: var(--axion-surface-card);
+    --axion-action-neutral-hover: var(--axion-surface-muted);
+    --axion-action-neutral-active: light-dark(#e2e8f0, #334155);
+
+    /* solid state colours, for borders and icons next to text */
+    --axion-state-error: light-dark(
+      #d32020,
+      #f56565
+    ); /* also used as text: 4.8 / 4.8 */
+    --axion-state-success: #22c55e;
+    --axion-state-warning: #f59e0b;
+    --axion-state-info: var(--axion-color-primary-500);
+
+    /* -text: readable on surface-card and on its own -subtle (>= 4.7 / 5.8). -subtle: tinted
+       background for badges, toasts and alerts. */
+    --axion-state-success-text: light-dark(#15803d, #4ade80);
+    --axion-state-success-subtle: light-dark(#f0fdf4, #052e16);
+    --axion-state-warning-text: light-dark(#b45309, #fbbf24);
+    --axion-state-warning-subtle: light-dark(#fffbeb, #451a03);
+    --axion-state-error-text: light-dark(#b91c1c, #f87171);
+    --axion-state-error-subtle: light-dark(#fef2f2, #450a0a);
+    --axion-state-info-text: light-dark(
+      var(--axion-color-primary-700),
+      var(--axion-color-primary-300)
+    );
+    --axion-state-info-subtle: light-dark(
+      var(--axion-color-primary-50),
+      var(--axion-color-primary-950)
+    );
+
+    /* Two-tone ring: a 2px gap in the surface colour, then 2px of focus-ring-color, so it stays
+       visible next to a primary-coloured control. */
+    --axion-focus-ring-color: light-dark(
+      var(--axion-color-primary-600),
+      var(--axion-color-primary-400)
+    ); /* 5.6 / 3.9 */
+    --axion-focus-ring:
+      0 0 0 2px var(--axion-surface-card),
+      0 0 0 4px var(--axion-focus-ring-color);
+
+    --axion-glow-primary: 0 -2px 12px
+      light-dark(
+        hsl(var(--axion-hue-primary) 91% 50% / 0.3),
+        hsl(var(--axion-hue-primary) 91% 60% / 0.5)
+      );
+    --axion-overlay-bg: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.6));
+
+    --axion-shadow-sm: 0 1px 2px 0
+      light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.5));
+    --axion-shadow-md:
+      0 4px 6px -1px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.6)),
+      0 2px 4px -2px light-dark(rgb(0 0 0 / 0.1), transparent);
+    --axion-shadow-lg:
+      0 10px 15px -3px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.7)),
+      0 4px 6px -4px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.7));
+  }
+
+  [data-axion-mode='light'] {
+    color-scheme: light;
+  }
+
+  [data-axion-mode='dark'] {
+    color-scheme: dark;
+  }
+
+  /* Every transition and animation reads these, so they finish at once. 0.01ms instead of 0 so
+     transitionend and animationend still fire. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --axion-duration-fast: 0.01ms;
+      --axion-duration-base: 0.01ms;
+      --axion-transition-fast: 0.01ms linear;
+      --axion-transition-base: 0.01ms linear;
+    }
+  }
+}

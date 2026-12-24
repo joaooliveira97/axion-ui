@@ -1,0 +1,56 @@
+/*
+ * Wings: a deep racing green with a lime accent.
+ * Load it after axion.css and set data-axion-theme="wings" on <html> or on any element.
+ * It only redefines semantic colour tokens; everything else comes from the base theme. Tokens
+ * that the base derives from other tokens are declared again, so the theme also works on a part
+ * of the page.
+ *
+ * Contrast comments give the lowest ratio over surface-app, surface-card and surface-muted, as
+ * light / dark. `npm test` checks them.
+ */
+@layer axion {
+  [data-axion-theme='wings'] {
+    --axion-surface-app: light-dark(#f5f8f7, #04110e);
+    --axion-surface-card: light-dark(#ffffff, #0a1d19);
+    --axion-surface-muted: light-dark(#ecf1ef, #132d27);
+
+    --axion-text-main: light-dark(#0c1f1b, #f1f6f4); /* 15.0 / 13.4 */
+    --axion-text-muted: light-dark(#4f625d, #9bb2ab); /* 5.7 / 6.5 */
+    --axion-text-primary: light-dark(#00665e, #cedc00); /* 6.0 / 9.7 */
+    /* >= 6.8 / 8.8 on action-primary, its hover and active */
+    --axion-text-on-primary: light-dark(#ffffff, #0a1d19);
+
+    --axion-border-subtle: light-dark(
+      #dce5e2,
+      #132d27
+    ); /* decorative dividers only */
+    --axion-border-main: light-dark(
+      #76887f,
+      #5c7a72
+    ); /* control boundaries: 3.3 / 3.1 */
+    --axion-border-strong: light-dark(#5a6d67, #9bb2ab); /* 4.8 / 6.5 */
+    --axion-border-primary: light-dark(#00665e, #cedc00); /* 6.0 / 9.7 */
+
+    --axion-action-primary: light-dark(#00665e, #cedc00);
+    --axion-action-primary-hover: light-dark(#00524b, #dde85a);
+    --axion-action-primary-active: light-dark(#003f3a, #b5c200);
+    --axion-action-neutral: var(--axion-surface-card);
+    --axion-action-neutral-hover: var(--axion-surface-muted);
+    --axion-action-neutral-active: light-dark(#dce5e2, #1c3d35);
+
+    --axion-state-info: var(--axion-action-primary);
+    --axion-state-info-text: light-dark(
+      #00524b,
+      #cedc00
+    ); /* 7.8 / 9.9 on card and info-subtle */
+    --axion-state-info-subtle: light-dark(#e3f1ee, #1f2a04);
+
+    --axion-focus-ring-color: light-dark(#00665e, #cedc00); /* 6.0 / 9.7 */
+    --axion-focus-ring:
+      0 0 0 2px var(--axion-surface-card),
+      0 0 0 4px var(--axion-focus-ring-color);
+
+    --axion-glow-primary: 0 -2px 12px
+      light-dark(rgb(0 102 94 / 0.3), rgb(206 220 0 / 0.4));
+  }
+}

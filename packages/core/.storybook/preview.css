@@ -1,0 +1,5 @@
+body {
+  background: var(--axion-surface-app);
+  color: var(--axion-text-main);
+  font-family: var(--axion-font-family);
+}

@@ -1,0 +1,92 @@
+@use '../../styles/a11y';
+
+// Component tokens, each read with a semantic fallback:
+//   field:   --axion-input-{bg,color,border-color,border-color-focus,border-color-invalid,radius,padding-y,padding-x,font-size,placeholder}
+//   texts:   --axion-input-{label-color,label-size,label-weight,hint-color,error-color,message-size}
+//   disabled: --axion-input-disabled-{bg,color,border-color}
+:host {
+  display: block;
+  font-family: var(--axion-font-family);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--axion-spacing-2xs);
+  font-size: var(--axion-input-label-size, var(--axion-font-size-sm));
+  font-weight: var(--axion-input-label-weight, var(--axion-font-weight-medium));
+  color: var(--axion-input-label-color, var(--axion-text-main));
+}
+
+.field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  background-color: var(--axion-input-bg, var(--axion-surface-card));
+  color: var(--axion-input-color, var(--axion-text-main));
+  padding: var(--axion-input-padding-y, var(--axion-spacing-sm))
+    var(--axion-input-padding-x, var(--axion-spacing-md));
+  border: var(--axion-border-width) solid
+    var(--axion-input-border-color, var(--axion-border-main));
+  border-radius: var(--axion-input-radius, var(--axion-radius-md));
+  font: inherit;
+  font-size: var(--axion-input-font-size, var(--axion-font-size-sm));
+  line-height: 1.5;
+  transition-property: background-color, border-color, box-shadow, color;
+  transition-duration: var(--axion-duration-fast);
+  transition-timing-function: var(--axion-ease-out);
+
+  &::placeholder {
+    color: var(--axion-input-placeholder, var(--axion-text-muted));
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    @include a11y.focus-ring;
+    border-color: var(
+      --axion-input-border-color-focus,
+      var(--axion-border-primary)
+    );
+  }
+
+  &--invalid,
+  &--invalid:focus-visible {
+    border-color: var(
+      --axion-input-border-color-invalid,
+      var(--axion-state-error)
+    );
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(
+      --axion-input-disabled-bg,
+      var(--axion-surface-muted)
+    );
+    color: var(--axion-input-disabled-color, var(--axion-text-muted));
+    border-color: var(
+      --axion-input-disabled-border-color,
+      var(--axion-border-subtle)
+    );
+  }
+
+  @include a11y.reduced-motion;
+}
+
+.hint,
+.error {
+  margin: var(--axion-spacing-3xs) 0 0;
+  font-size: var(--axion-input-message-size, var(--axion-font-size-xs));
+}
+
+.hint {
+  color: var(--axion-input-hint-color, var(--axion-text-muted));
+}
+
+.error {
+  color: var(--axion-input-error-color, var(--axion-state-error-text));
+}

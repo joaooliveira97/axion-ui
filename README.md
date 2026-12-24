@@ -39,9 +39,10 @@ npm ci                # install dependencies
 npm run lint          # ESLint
 npm run format        # format with Prettier (format:check only checks)
 npm run typecheck     # TypeScript
+npm test              # tests, including the contrast of every theme
 ```
 
-CI runs `format:check`, `lint` and `typecheck` on every pull request and on `main`.
+CI runs `format:check`, `lint`, `typecheck` and `test` on every pull request and on `main`.
 
 ## Contributing
 

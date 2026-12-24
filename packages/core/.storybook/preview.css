@@ -3,3 +3,8 @@ body {
   color: var(--axion-text-main);
   font-family: var(--axion-font-family);
 }
+
+/* in the docs page, stories sit on the app surface of the current mode and theme */
+.docs-story {
+  background: var(--axion-surface-app);
+}

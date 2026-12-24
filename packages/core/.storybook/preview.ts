@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/web-components-vite';
 import '../../tokens/dist/axion.css';
 import '../../tokens/dist/themes/wings.css';
 import './preview.css';
+import { ModeDocsContainer } from './docs-container';
 
 // The built components (`npm run build`), each module defines its tag.
 import.meta.glob('../dist/components/axion-*.js', { eager: true });
@@ -11,6 +12,7 @@ export default {
   parameters: {
     // axe runs on every story, in the a11y panel and in `npm test`: any violation fails.
     a11y: { test: 'error' },
+    docs: { container: ModeDocsContainer },
   },
   globalTypes: {
     mode: {

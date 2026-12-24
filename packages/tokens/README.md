@@ -57,12 +57,22 @@ Redefine semantic tokens in your own CSS. The tokens sit in the `axion` cascade 
 
 ```css
 :root {
+  /* a violet primary: change the action colours together, with their text colour */
   --axion-action-primary: light-dark(#7c3aed, #a78bfa);
+  --axion-action-primary-hover: light-dark(#6d28d9, #c4b5fd);
+  --axion-action-primary-active: light-dark(#5b21b6, #ddd6fe);
+  --axion-text-on-primary: light-dark(#ffffff, #1e1b4b);
+  --axion-text-primary: light-dark(#6d28d9, #c4b5fd);
+  --axion-border-primary: light-dark(#7c3aed, #a78bfa);
+  --axion-focus-ring-color: light-dark(#7c3aed, #a78bfa);
+
   --axion-font-family: 'Atkinson Hyperlegible', sans-serif;
 }
 ```
 
 Use `light-dark(light, dark)` for colours that should change with the mode. A token that is derived from another one (`--axion-focus-ring` uses `--axion-surface-card`) is computed where it is declared, so when you override tokens on an element other than `:root`, declare the derived ones there too, as `src/themes/wings.scss` does.
+
+`--axion-spacing-unit`, `--axion-hue-primary` and the two `--axion-duration-*` tokens feed other tokens, so override them on `:root` (or `html`) only. On `body` or on a section they change nothing.
 
 The three tiers:
 
@@ -72,9 +82,9 @@ The three tiers:
 
 ## Accessibility
 
-Every theme in this package is checked by `npm test` for WCAG 2.2 AA contrast in light and dark mode: text at least 4.5:1, control borders and focus rings at least 3:1, on every surface. When you choose your own colours, checking their contrast is up to you. The ratio each token was chosen for is written next to it in the CSS.
+Every theme in this package is checked by `npm test` for WCAG 2.2 AA contrast in light and dark mode: text at least 4.5:1, control borders and focus rings at least 3:1, on every surface. When you choose your own colours, checking their contrast is up to you. Most colour tokens have their ratio in a comment next to them; the list of checked pairs is in `contrast.test.js`.
 
-Transitions and animations finish instantly when the user asks for reduced motion.
+When the user asks for reduced motion, the duration and transition tokens become instant. Axion components also turn their own movement off, whatever the tokens say. If you override the durations and use them in your own CSS, handle reduced motion there.
 
 ## Browser support
 

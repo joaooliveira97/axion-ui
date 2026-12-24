@@ -111,6 +111,18 @@ const pairs = [
     (fg) => [fg, surfaces, 3],
   ),
   ['state-error', surfaces, 4.5], // also used as text
+  ...['success', 'warning', 'info'].map((state) => [
+    `state-${state}`,
+    surfaces,
+    3,
+  ]),
+  // pressed neutral controls: their text, and the border they switch to
+  ...['text-main', 'text-muted', 'text-primary'].map((fg) => [
+    fg,
+    ['action-neutral-active'],
+    4.5,
+  ]),
+  ['border-strong', ['action-neutral-active'], 3],
   ...states.map((state) => [
     `state-${state}-text`,
     ['surface-card', `state-${state}-subtle`],

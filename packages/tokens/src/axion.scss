@@ -111,16 +111,20 @@
     --axion-action-primary-active: var(--axion-color-primary-700);
     --axion-action-neutral: var(--axion-surface-card);
     --axion-action-neutral-hover: var(--axion-surface-muted);
-    --axion-action-neutral-active: light-dark(#e2e8f0, #334155);
+    /* pressed: muted text 4.5 / 4.6; a control's border uses border-strong here (3.9 / 4.8) */
+    --axion-action-neutral-active: light-dark(#e6ecf3, #2b374b);
 
-    /* solid state colours, for borders and icons next to text */
+    /* solid state colours, for borders and icons next to text (>= 3) */
     --axion-state-error: light-dark(
       #d32020,
       #f56565
     ); /* also used as text: 4.8 / 4.8 */
-    --axion-state-success: #22c55e;
-    --axion-state-warning: #f59e0b;
-    --axion-state-info: var(--axion-color-primary-500);
+    --axion-state-success: light-dark(#15903d, #22c55e); /* 3.7 / 6.4 */
+    --axion-state-warning: light-dark(#c2690a, #f59e0b); /* 3.5 / 6.8 */
+    --axion-state-info: light-dark(
+      var(--axion-color-primary-500),
+      var(--axion-color-primary-400)
+    ); /* 4.6 / 3.9 */
 
     /* -text: readable on surface-card and on its own -subtle (>= 4.7 / 5.8). -subtle: tinted
        background for badges, toasts and alerts. */
@@ -175,13 +179,9 @@
     }
   }
 
-  @each $mode in light, dark {
+  @each $mode, $scheme in (light: light, dark: dark, auto: light dark) {
     [data-axion-mode='#{$mode}'] {
-      color-scheme: $mode;
+      color-scheme: $scheme;
     }
-  }
-
-  [data-axion-mode='auto'] {
-    color-scheme: light dark;
   }
 }

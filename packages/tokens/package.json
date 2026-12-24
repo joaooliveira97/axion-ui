@@ -6,7 +6,7 @@
   "description": "Axion UI design tokens and themes: SCSS sources compiled to CSS custom properties.",
   "license": "MIT",
   "scripts": {
-    "build": "sass src:dist --no-source-map",
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && sass src:dist --no-source-map",
     "pretest": "npm run build",
     "test": "node --test"
   },

@@ -6,8 +6,8 @@
  * Tier 3, component tokens (--axion-button-bg, ...) are never declared here: components read
  * them with a semantic fallback.
  *
- * Mode follows the OS setting. data-axion-mode="light" or "dark" on any element forces it for
- * that element and its children. Colours that change with the mode use light-dark(), which
+ * Light by default. data-axion-mode="dark" on any element switches it and its children to dark,
+ * "auto" makes them follow the OS setting, and "light" switches back. Colours that change with the mode use light-dark(), which
  * resolves where the token is used, so a theme declares each colour once, with both values.
  *
  * Contrast comments give the lowest ratio over surface-app, surface-card and surface-muted, as
@@ -15,7 +15,7 @@
  */
 @layer axion {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
 
     /* Tier 1: primitives */
     --axion-hue-primary: 217; /* blue: change it to recolour the primary scale */
@@ -179,5 +179,9 @@
     [data-axion-mode='#{$mode}'] {
       color-scheme: $mode;
     }
+  }
+
+  [data-axion-mode='auto'] {
+    color-scheme: light dark;
   }
 }

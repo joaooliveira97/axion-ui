@@ -20,13 +20,18 @@ Apps load the CSS from `dist/`, so they do not need Sass.
 
 ## Light and dark mode
 
-The mode follows the OS setting. To force it, set `data-axion-mode` on `<html>` or on any element:
+Light is the default. Set `data-axion-mode` on `<html>` or on any element to change it for that element and everything inside it:
+
+| Attribute                 | Result                                |
+| ------------------------- | ------------------------------------- |
+| none                      | Light                                 |
+| `data-axion-mode="dark"`  | Dark                                  |
+| `data-axion-mode="auto"`  | Follows the OS setting                |
+| `data-axion-mode="light"` | Light, inside a dark part of the page |
 
 ```html
-<html data-axion-mode="dark"></html>
+<html data-axion-mode="auto"></html>
 ```
-
-`light` and `dark` force a mode for that element and everything inside it. Remove the attribute to follow the OS again.
 
 ## Themes
 

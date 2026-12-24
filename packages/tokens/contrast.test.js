@@ -144,6 +144,16 @@ for (const [theme, overrides] of themes) {
   }
 }
 
+test('the mode is light unless data-axion-mode asks for dark or auto', () => {
+  const css = read('axion.css');
+  const scheme = (selector) =>
+    css.split(`${selector} {`)[1]?.match(/color-scheme:\s*([^;]+);/)?.[1];
+  assert.equal(scheme(':root'), 'light');
+  assert.equal(scheme('[data-axion-mode=light]'), 'light');
+  assert.equal(scheme('[data-axion-mode=dark]'), 'dark');
+  assert.equal(scheme('[data-axion-mode=auto]'), 'light dark');
+});
+
 test('contrast() matches the WCAG reference values', () => {
   assert.equal(contrast('#ffffff', '#000000').toFixed(1), '21.0');
   assert.equal(contrast('#767676', '#ffffff').toFixed(2), '4.54');

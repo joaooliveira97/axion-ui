@@ -1,0 +1,131 @@
+import {
+  AttachInternals,
+  Component,
+  Element,
+  h,
+  Host,
+  Prop,
+  State,
+} from '@stencil/core';
+
+/**
+ * A text field with its label, hint and error. It takes part in forms like a native `<input>`:
+ * its value is submitted under `name`, `required` and the type's own rules block submission, and
+ * a form reset restores the first value.
+ */
+@Component({
+  tag: 'axion-input',
+  styleUrl: 'input.scss',
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
+})
+export class Input {
+  @Element() el!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
+
+  /** The visible label, also the field's accessible name. Required. */
+  @Prop() label!: string;
+  /** Help text under the field. Hidden while there is an error. */
+  @Prop() hint?: string;
+  /** Error message. Marks the field invalid. */
+  @Prop() error?: string;
+  @Prop({ mutable: true }) value = '';
+  @Prop() name?: string;
+  @Prop() type: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' =
+    'text';
+  @Prop() placeholder?: string;
+  @Prop() autocomplete?: string;
+  @Prop() required = false;
+  @Prop({ reflect: true }) disabled = false;
+
+  /** Disabled by a `<fieldset disabled>` around it. */
+  @State() fieldsetDisabled = false;
+
+  private field?: HTMLInputElement;
+  private defaultValue = '';
+
+  componentWillLoad() {
+    this.defaultValue = this.value;
+    if (!this.label) {
+      console.warn(
+        'axion-input: set a label, it is the accessible name.',
+        this.el,
+      );
+    }
+  }
+
+  componentDidLoad() {
+    this.sync();
+  }
+
+  componentDidUpdate() {
+    this.sync(); // after a value, required or type change has reached the inner field
+  }
+
+  formResetCallback() {
+    this.value = this.defaultValue;
+  }
+
+  formDisabledCallback(disabled: boolean) {
+    this.fieldsetDisabled = disabled;
+  }
+
+  /** The form sees the inner field's value and validity. */
+  private sync() {
+    if (!this.field) return;
+    this.internals.setFormValue(this.value);
+    this.internals.setValidity(
+      this.field.validity,
+      this.field.validationMessage,
+      this.field,
+    );
+  }
+
+  private onInput = (event: Event) => {
+    this.value = (event.target as HTMLInputElement).value;
+    this.sync(); // now, the form may be checked before the next render
+  };
+
+  // `input` is composed and reaches the page on its own, `change` is not.
+  private onChange = () => {
+    this.el.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  // Enter submits the form, like in a native field (the inner field is outside the form).
+  private onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Enter') this.internals.form?.requestSubmit();
+  };
+
+  render() {
+    const message = this.error || this.hint;
+    return (
+      <Host>
+        <label class="label" htmlFor="field">
+          {this.label}
+        </label>
+        <input
+          id="field"
+          ref={(el) => (this.field = el)}
+          class={{ field: true, 'field--invalid': !!this.error }}
+          type={this.type}
+          name={this.name}
+          value={this.value}
+          placeholder={this.placeholder}
+          autocomplete={this.autocomplete}
+          required={this.required}
+          disabled={this.disabled || this.fieldsetDisabled}
+          aria-invalid={this.error ? 'true' : undefined}
+          aria-describedby={message ? 'message' : undefined}
+          onInput={this.onInput}
+          onChange={this.onChange}
+          onKeyDown={this.onKeyDown}
+        />
+        {message && (
+          <p id="message" class={this.error ? 'error' : 'hint'}>
+            {message}
+          </p>
+        )}
+      </Host>
+    );
+  }
+}

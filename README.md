@@ -39,8 +39,11 @@ npm ci                # install dependencies
 npm run lint          # ESLint
 npm run format        # format with Prettier (format:check only checks)
 npm run typecheck     # TypeScript
-npm test              # tests, including the contrast of every theme
+npm test              # tests: contrast of every theme, components and axe on every story
+npm run storybook -w core  # Storybook at http://localhost:6006
 ```
+
+The component tests run in headless Chromium. The first time, install it with `npx playwright install chromium-headless-shell`.
 
 CI runs `format:check`, `lint`, `typecheck` and `test` on every pull request and on `main`.
 

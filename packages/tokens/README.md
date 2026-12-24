@@ -89,3 +89,5 @@ When the user asks for reduced motion, the duration and transition tokens become
 ## Browser support
 
 The tokens use `light-dark()`, supported by every major browser since 2024.
+
+If your bundler minifies CSS for older browsers (Vite does by default), it rewrites `light-dark()` in a way that fixes each token to light or dark on `:root`, so `data-axion-mode` on a part of the page stops working. Set its CSS target to these browsers or newer, for example in Vite: `build: { cssTarget: ['chrome123', 'firefox120', 'safari17.5'] }`.

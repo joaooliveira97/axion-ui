@@ -1,0 +1,26 @@
+{
+  "name": "core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Axion UI components: Stencil Web Components with Shadow DOM.",
+  "license": "MIT",
+  "scripts": {
+    "build": "stencil build",
+    "storybook": "npm run build -w tokens && npm run build && storybook dev -p 6006",
+    "build-storybook": "npm run build -w tokens && npm run build && storybook build",
+    "pretest": "npm run build -w tokens && npm run build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@stencil/core": "^4.45.8",
+    "@stencil/sass": "^3.3.4",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-vitest": "^11.1.0",
+    "@storybook/web-components-vite": "^11.1.0",
+    "lit": "^3.3.3",
+    "storybook": "^11.1.0",
+    "vite": "^8.4.6"
+  }
+}

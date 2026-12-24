@@ -1,0 +1,150 @@
+@use '../../styles/a11y';
+
+// Component tokens, each read with a semantic fallback:
+//   primary (default): --axion-button-{bg,color,bg-hover,bg-active}
+//   secondary:         --axion-button-secondary-{bg,color,border-color,bg-hover,bg-active,border-color-active}
+//   ghost:             --axion-button-ghost-{color,bg-hover,bg-active}
+//   shared:            --axion-button-{radius,font-weight,shadow,shadow-hover}
+//   disabled:          --axion-button-disabled-{bg,color,border-color}
+//   sizes:             --axion-button-{padding-y,padding-x,font-size} (md), --axion-button-{sm,lg}-{padding-y,padding-x,font-size}
+:host {
+  display: inline-block;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--axion-spacing-xs);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+  line-height: 1.5;
+  background-color: var(--axion-button-bg, var(--axion-action-primary));
+  color: var(--axion-button-color, var(--axion-text-on-primary));
+  border: var(--axion-border-width) solid transparent;
+  padding: var(--axion-button-padding-y, var(--axion-spacing-sm))
+    var(--axion-button-padding-x, var(--axion-spacing-md));
+  border-radius: var(--axion-button-radius, var(--axion-radius-md));
+  font-family: var(--axion-font-family);
+  font-size: var(--axion-button-font-size, var(--axion-font-size-sm));
+  font-weight: var(--axion-button-font-weight, var(--axion-font-weight-medium));
+  box-shadow: var(--axion-button-shadow, var(--axion-shadow-sm));
+  transition-property:
+    background-color, color, border-color, box-shadow, transform;
+  transition-duration: var(--axion-duration-fast);
+  transition-timing-function: var(--axion-ease-out);
+
+  @include a11y.hover {
+    &:hover:enabled {
+      background-color: var(
+        --axion-button-bg-hover,
+        var(--axion-action-primary-hover)
+      );
+      box-shadow: var(--axion-button-shadow-hover, var(--axion-shadow-md));
+      transform: translateY(-1px);
+    }
+  }
+
+  &:active:enabled {
+    background-color: var(
+      --axion-button-bg-active,
+      var(--axion-action-primary-active)
+    );
+    transform: scale(0.97); // press feedback, also replaces the hover lift
+  }
+
+  &:focus-visible {
+    @include a11y.focus-ring;
+  }
+
+  &--secondary {
+    background-color: var(
+      --axion-button-secondary-bg,
+      var(--axion-action-neutral)
+    );
+    color: var(--axion-button-secondary-color, var(--axion-text-main));
+    border-color: var(
+      --axion-button-secondary-border-color,
+      var(--axion-border-main)
+    );
+
+    @include a11y.hover {
+      &:hover:enabled {
+        background-color: var(
+          --axion-button-secondary-bg-hover,
+          var(--axion-action-neutral-hover)
+        );
+      }
+    }
+
+    // border-main is too light on the pressed background: border-strong keeps 3:1
+    &:active:enabled {
+      background-color: var(
+        --axion-button-secondary-bg-active,
+        var(--axion-action-neutral-active)
+      );
+      border-color: var(
+        --axion-button-secondary-border-color-active,
+        var(--axion-border-strong)
+      );
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    color: var(--axion-button-ghost-color, var(--axion-text-primary));
+    box-shadow: none;
+
+    @include a11y.hover {
+      &:hover:enabled {
+        background-color: var(
+          --axion-button-ghost-bg-hover,
+          var(--axion-action-neutral-hover)
+        );
+        box-shadow: none;
+        transform: none;
+      }
+    }
+
+    &:active:enabled {
+      background-color: var(
+        --axion-button-ghost-bg-active,
+        var(--axion-action-neutral-active)
+      );
+    }
+  }
+
+  &--sm {
+    padding: var(--axion-button-sm-padding-y, var(--axion-spacing-2xs))
+      var(--axion-button-sm-padding-x, var(--axion-spacing-sm));
+    font-size: var(--axion-button-sm-font-size, var(--axion-font-size-xs));
+  }
+
+  &--lg {
+    padding: var(--axion-button-lg-padding-y, var(--axion-spacing-md))
+      var(--axion-button-lg-padding-x, var(--axion-spacing-lg));
+    font-size: var(--axion-button-lg-font-size, var(--axion-font-size-base));
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(
+      --axion-button-disabled-bg,
+      var(--axion-surface-muted)
+    );
+    color: var(--axion-button-disabled-color, var(--axion-text-muted));
+    border-color: var(
+      --axion-button-disabled-border-color,
+      var(--axion-border-subtle)
+    );
+    box-shadow: none;
+  }
+
+  @include a11y.reduced-motion;
+}

@@ -22,6 +22,7 @@ export function ModeDocsContainer(
     observer.observe(document.documentElement, {
       attributeFilter: ['data-axion-mode'],
     });
+    setDark(isDark()); // the stories may have set it before the observer started
     return () => observer.disconnect();
   }, []);
   return createElement(DocsContainer, {

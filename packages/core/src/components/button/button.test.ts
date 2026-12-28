@@ -65,6 +65,17 @@ test('a cancelled click does not submit', async () => {
   expect(onSubmit).not.toHaveBeenCalled();
 });
 
+test('disabling it during the click stops the submit', async () => {
+  await render('<form><axion-button type="submit">Send</axion-button></form>');
+  const onSubmit = vi.fn((event: Event) => event.preventDefault());
+  document.querySelector('form')!.addEventListener('submit', onSubmit);
+  const host = document.querySelector('axion-button')!;
+  host.addEventListener('click', () => (host.disabled = true));
+  await page.getByRole('button', { name: 'Send' }).click();
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(onSubmit).not.toHaveBeenCalled();
+});
+
 test('a disabled fieldset disables it', async () => {
   await render(
     '<fieldset disabled><axion-button>Save</axion-button></fieldset>',

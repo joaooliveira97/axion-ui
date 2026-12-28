@@ -6,7 +6,6 @@ import {
   Host,
   Prop,
   State,
-  Watch,
 } from '@stencil/core';
 
 /**
@@ -30,9 +29,17 @@ export class Input {
   @Prop() hint?: string;
   /**
    * Error message. Marks the field invalid and blocks form submission until the user changes the
-   * value. Clear it when the value is fixed.
+   * value. Setting it again, even to the same message, blocks the current value. Clear it when the
+   * value is fixed.
    */
-  @Prop() error?: string;
+  @Prop()
+  get error(): string | undefined {
+    return this.errorMessage;
+  }
+  set error(message: string | undefined) {
+    this.errorMessage = message;
+    this.errorValue = this.value;
+  }
   @Prop({ mutable: true }) value = '';
   @Prop() name?: string;
   @Prop() type: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' =
@@ -49,9 +56,11 @@ export class Input {
   private defaultValue = '';
   /** The value the error was given for: once the user edits it, the form can be sent again. */
   private errorValue = '';
+  private errorMessage?: string;
 
   componentWillLoad() {
-    this.defaultValue = this.errorValue = this.value;
+    this.defaultValue = this.value;
+    this.errorValue = this.value;
     if (!this.label) {
       console.warn(
         'axion-input: set a label, it is the accessible name.',
@@ -62,11 +71,6 @@ export class Input {
 
   componentDidRender() {
     this.sync(); // after a value, required, type or error change has reached the inner field
-  }
-
-  @Watch('error')
-  errorChanged() {
-    this.errorValue = this.value;
   }
 
   formResetCallback() {

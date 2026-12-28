@@ -127,7 +127,7 @@ test('an error blocks submission until the user changes the value', async () => 
   await field.fill('free@example.com');
   expect(form.checkValidity()).toBe(true);
 
-  // a new error, for the new value, blocks it again
-  document.querySelector('axion-input')!.error = 'Still taken.';
+  // the same error, set again for the new value, blocks it again
+  document.querySelector('axion-input')!.error = 'This email is taken.';
   await expect.poll(() => form.checkValidity()).toBe(false);
 });

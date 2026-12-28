@@ -46,8 +46,10 @@ export class Button {
   // once the click is over and only if the page did not cancel it, like a native button.
   private onClick = (event: MouseEvent) => {
     setTimeout(() => {
+      // the page may also have disabled or removed it during the click, as a native button checks
+      const disabled = this.disabled || this.fieldsetDisabled;
+      if (event.defaultPrevented || disabled || !this.el.isConnected) return;
       const form = this.internals.form;
-      if (event.defaultPrevented) return;
       if (this.type === 'submit') form?.requestSubmit();
       if (this.type === 'reset') form?.reset();
     });

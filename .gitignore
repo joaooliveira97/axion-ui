@@ -8,6 +8,7 @@ loader/
 coverage/
 storybook-static/
 *.tsbuildinfo
+.stencil/
 
 # Logs
 npm-debug.log*
@@ -27,3 +28,5 @@ test-results/
 .vscode/
 *.code-workspace
 .DS_Store
+packages/core/src/components.d.ts
+.vitest/

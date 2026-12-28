@@ -14,7 +14,7 @@ Planned layout (npm workspaces, `packages/*`):
 
 Package names and the npm scope are not decided yet: do not hardcode a scope until the maintainer chooses one.
 
-**Roadmap**: base tooling (TypeScript, lint, formatting, CI), then tokens, then core (Stencil + Storybook, pilot with button and input), then the Angular wrapper, then npm release. Do not add components before the pilot is approved.
+**Roadmap**: base tooling (TypeScript, lint, formatting, CI), then tokens, then core (Stencil + Storybook, pilot with button and input), then the Angular wrapper, then npm release. The pilot (`axion-button` and `axion-input`) is in review: do not add more components before it is approved.
 
 ## Technical Constraints
 
@@ -42,6 +42,17 @@ Accessibility is a requirement of the whole design system, not an extra: every c
 11. **Dynamic content**: messages that appear without user action (toasts, async errors, loading) are announced through a live region (`aria-live="polite"`, `role="alert"` only for urgent errors) that already exists in the DOM before the message is added. Auto-dismissing content pauses on hover and focus.
 12. **Size and zoom**: pointer targets are at least 24x24 CSS px (WCAG 2.5.8); layouts work at 200% zoom and 320 px width without loss of content; sizes use `rem` so text scales. Custom-drawn controls stay visible in `forced-colors` mode.
 13. **Testing**: Storybook's a11y addon must report no violations for every story, in light and dark; tests cover the accessible name, ARIA states and keyboard interaction. Document keyboard support and accessibility notes in each component's stories.
+
+## Component Layout
+
+Each component lives in `packages/core/src/components/<name>/` with four files:
+
+- `<name>.tsx`: the Stencil component, with Shadow DOM and a native element inside.
+- `<name>.scss`: its styles. Shared mixins (focus ring, hover, reduced motion) are in `src/styles/_a11y.scss`; include `a11y.reduced-motion` in every element that moves. List the component tokens it reads in a comment at the top.
+- `<name>.stories.ts`: the stories, with the keyboard and accessibility notes in `parameters.docs.description.component`, and a `Themes` story built with `allThemes` so axe checks every theme in light and dark.
+- `<name>.test.ts`: Vitest browser tests in Chromium (`page.getByRole`, `userEvent`), for the accessible name, ARIA states, keyboard and form behaviour.
+
+`npm test -w core` builds the components, runs the tests and runs axe on every story.
 
 ## Agent Behavior
 
